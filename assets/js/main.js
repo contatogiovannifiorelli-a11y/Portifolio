@@ -57,6 +57,17 @@ function buildHeroCanvas() {
 
 buildHeroCanvas();
 
+// ─── MOUSE TRACKING EFFECT ──────────────
+const hero = document.querySelector('.hero');
+if (hero) {
+  document.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth) * 100;
+    const y = (e.clientY / window.innerHeight) * 100;
+    hero.style.setProperty('--mouse-x', `${x}%`);
+    hero.style.setProperty('--mouse-y', `${y}%`);
+  }, { passive: true });
+}
+
 // ─── COUNTER ANIMATION ────────────────────
 function animateCounter(el) {
   const target = +el.dataset.target;
@@ -103,19 +114,18 @@ barFills.forEach(el => barObserver.observe(el));
 // ─── SCROLL REVEAL ────────────────────────
 const revealEls = document.querySelectorAll('.card, .skill-card, .sobre-layout, .contact-layout');
 
-revealEls.forEach(el => {
+revealEls.forEach((el, i) => {
   el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity .7s ease, transform .7s ease';
+  el.style.transitionDelay = `${i * 0.08}s`;
 });
 
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      setTimeout(() => {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }, 60);
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
       revealObserver.unobserve(entry.target);
     }
   });
@@ -133,23 +143,46 @@ filterBtns.forEach(btn => {
     btn.classList.add('active');
 
     const filter = btn.dataset.filter;
+    let visibleCount = 0;
 
-    cards.forEach(card => {
+    cards.forEach((card, index) => {
       const match = filter === 'all' || card.dataset.category === filter;
-      card.style.transition = 'opacity .25s ease, transform .25s ease';
+      card.style.transition = 'opacity .4s ease, transform .4s ease';
 
       if (match) {
         card.classList.remove('hidden');
-        requestAnimationFrame(() => {
+        setTimeout(() => {
           card.style.opacity = '1';
-          card.style.transform = 'translateY(0)';
-        });
+          card.style.transform = 'translateY(0) scale(1)';
+        }, visibleCount * 50);
+        visibleCount++;
       } else {
         card.style.opacity = '0';
-        card.style.transform = 'translateY(8px)';
-        setTimeout(() => card.classList.add('hidden'), 250);
+        card.style.transform = 'translateY(15px) scale(0.95)';
+        setTimeout(() => card.classList.add('hidden'), 400);
       }
     });
+  });
+});
+
+// ─── CARD HOVER 3D EFFECT ───────────────
+cards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    
+    const rotateX = (y - centerY) / 10;
+    const rotateY = (centerX - x) / 10;
+    
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
   });
 });
 
@@ -161,8 +194,17 @@ if (form) {
 
     const btn = form.querySelector('button[type=submit]');
     const original = btn.textContent;
+    
+    // Add loading animation
     btn.textContent = 'Enviando...';
     btn.disabled = true;
+    btn.style.opacity = '0.7';
+    
+    // Create loading animation
+    const loader = document.createElement('span');
+    loader.style.cssText = 'display:inline-block;margin-left:.5rem;animation:spin 1s linear infinite;';
+    loader.innerHTML = '⟳';
+    btn.appendChild(loader);
 
     // ── Para usar com Formspree:
     // 1. Crie conta em formspree.io
@@ -175,21 +217,35 @@ if (form) {
     const success = true; // troque para res.ok quando usar Formspree
 
     if (success) {
-      btn.textContent = '✓ Mensagem enviada!';
+      // Success animation
+      btn.innerHTML = '✓ Mensagem enviada com sucesso!';
       btn.style.background = '#2ecc71';
+      btn.style.opacity = '1';
       form.reset();
+      
+      // Trigger success animation on form
+      form.style.animation = 'successPulse .6s ease';
+      
       setTimeout(() => {
         btn.textContent = original;
         btn.style.background = '';
+        btn.style.opacity = '';
         btn.disabled = false;
+        form.style.animation = '';
       }, 3500);
     } else {
-      btn.textContent = 'Erro — tente novamente';
+      // Error animation
+      btn.innerHTML = '✕ Erro — tente novamente';
       btn.style.background = '#e74c3c';
+      btn.style.opacity = '1';
+      form.style.animation = 'shake .4s ease';
+      
       setTimeout(() => {
         btn.textContent = original;
         btn.style.background = '';
+        btn.style.opacity = '';
         btn.disabled = false;
+        form.style.animation = '';
       }, 3000);
     }
   });
@@ -213,3 +269,58 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { threshold: .4 });
 
 sections.forEach(s => sectionObserver.observe(s));
+
+// ─── PARALLAX SCROLL EFFECT ─────────────
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const deco = document.querySelector('.sobre__deco');
+  if (deco) {
+    deco.style.transform = `translateY(${scrollY * 0.15}px)`;
+  }
+}, { passive: true });
+
+// ─── BUTTON RIPPLE EFFECT (already in CSS) ─
+
+// ─── SMOOTH SCROLL ANCHOR LINKS ────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (href === '#' || !document.querySelector(href)) return;
+    
+    e.preventDefault();
+    const target = document.querySelector(href);
+    target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ─── KEYBOARD NAVIGATION ────────────────
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && burger.classList.contains('open')) {
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+  }
+});
+
+// ─── ADD ANIMATIONS TO STYLESHEET ──────
+if (!document.querySelector('style[data-animations]')) {
+  const style = document.createElement('style');
+  style.setAttribute('data-animations', 'true');
+  style.textContent = `
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes successPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+  `;
+  document.head.appendChild(style);
+}
