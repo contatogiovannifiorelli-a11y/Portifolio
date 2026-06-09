@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Power BI — dashboards, relatórios e análise de dados por [Seu Nome]" />
+  <meta property="og:title" content="Portfólio Power BI" />
+  <meta property="og:description" content="Transformando dados em decisões com Power BI." />
+  <meta property="og:type" content="website" />
+  <title>Portfólio Power BI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#hero" class="nav__logo">
+        <span class="nav__logo-icon">◈</span>
+        <span>DataViz<strong>Pro</strong></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="btn btn--nav">Contato</a>
+      </nav>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__canvas" id="heroCanvas" aria-hidden="true"></div>
+    <div class="hero__inner container">
+      <p class="eyebrow">Power BI · DAX · Data Analytics</p>
+      <h1 class="hero__title">
+        Dados que <br/>
+        <span class="hero__accent">contam histórias</span>
+      </h1>
+      <p class="hero__sub">
+        Transformo planilhas brutas em dashboards que executivos leem em segundos.<br/>
+        Do modelo de dados à narrativa visual — do início ao fim.
+      </p>
+      <div class="hero__cta">
+        <a href="#projetos" class="btn btn--primary">Ver Projetos</a>
+        <a href="#contato" class="btn btn--ghost">Falar comigo</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><span class="stat__n" data-target="24">0</span><span class="stat__label">Dashboards entregues</span></div>
+        <div class="stat"><span class="stat__n" data-target="11">0</span><span class="stat__label">Clientes atendidos</span></div>
+        <div class="stat"><span class="stat__n" data-target="4">0</span><span class="stat__label">Anos de experiência</span></div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section class="section" id="projetos">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Trabalhos recentes</p>
+        <h2 class="section__title">Projetos em destaque</h2>
+        <p class="section__desc">Uma seleção de dashboards construídos para decisões reais.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="vendas">Vendas</button>
+        <button class="filter-btn" data-filter="financeiro">Financeiro</button>
+        <button class="filter-btn" data-filter="rh">RH</button>
+        <button class="filter-btn" data-filter="logistica">Logística</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <article class="card" data-category="vendas">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--1"></div>
+            <span class="card__badge">Vendas</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Dashboard de Vendas Regionais</h3>
+            <p class="card__desc">Análise de performance de 120+ SKUs em 5 regiões com drill-through por vendedor, período e canal.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>DAX</li><li>SQL Server</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card card--featured" data-category="financeiro">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--2"></div>
+            <span class="card__badge">Financeiro</span>
+            <span class="card__featured-tag">Destaque</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Painel DRE Interativo</h3>
+            <p class="card__desc">Demonstração de resultado com comparativo YoY, variância orçamentária e forecasting com IA integrada.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>DAX avançado</li><li>Excel</li><li>Python</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-category="rh">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--3"></div>
+            <span class="card__badge">RH</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">People Analytics</h3>
+            <p class="card__desc">Turnover, headcount, custo de folha e desempenho por departamento com alertas automáticos.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>DAX</li><li>SharePoint</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-category="logistica">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--4"></div>
+            <span class="card__badge">Logística</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Torre de Controle Logístico</h3>
+            <p class="card__desc">Rastreamento em tempo real de entregas, SLA por transportadora e mapa de calor de ocorrências.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>API REST</li><li>Azure</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-category="vendas">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--5"></div>
+            <span class="card__badge">Vendas</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Funil de Marketing & CRM</h3>
+            <p class="card__desc">Jornada do lead desde a geração até o fechamento com integração ao HubSpot e análise de ROI por canal.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>HubSpot</li><li>Google Analytics</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" data-category="financeiro">
+          <div class="card__img-wrap">
+            <div class="card__img card__img--6"></div>
+            <span class="card__badge">Financeiro</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Fluxo de Caixa Preditivo</h3>
+            <p class="card__desc">Projeção de 90 dias com modelos de regressão, análise de cenários e integração com ERP SAP.</p>
+            <ul class="card__tags">
+              <li>Power BI</li><li>R</li><li>SAP</li>
+            </ul>
+            <a href="#" class="card__link" target="_blank" rel="noopener">
+              Ver relatório <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="section section--dark" id="habilidades">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Stack técnico</p>
+        <h2 class="section__title">Habilidades</h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="20" width="6" height="16" rx="2" fill="#F7C948"/>
+              <rect x="13" y="12" width="6" height="24" rx="2" fill="#F7C948" opacity=".8"/>
+              <rect x="22" y="6" width="6" height="30" rx="2" fill="#F7C948" opacity=".6"/>
+              <rect x="31" y="16" width="6" height="20" rx="2" fill="#F7C948" opacity=".4"/>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Power BI</h3>
+          <p class="skill-card__desc">Desktop, Service, Embedded, Report Builder, dataflows, gateways e workspaces.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="95"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="2" y="28" font-family="monospace" font-size="18" fill="#F7C948" font-weight="bold">DAX</text>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">DAX Avançado</h3>
+          <p class="skill-card__desc">Medidas complexas, funções de inteligência de tempo, CALCULATE, FILTER, variáveis e otimização.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="90"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="14" stroke="#F7C948" stroke-width="2"/>
+              <path d="M14 20h12M20 14v12" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Power Query / M</h3>
+          <p class="skill-card__desc">ETL completo, transformações avançadas, funções customizadas e tratamento de múltiplas fontes.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="88"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="28" height="28" rx="3" stroke="#F7C948" stroke-width="2"/>
+              <path d="M6 16h28M16 16v18" stroke="#F7C948" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">SQL</h3>
+          <p class="skill-card__desc">Queries complexas, CTEs, window functions, otimização de performance no SQL Server, PostgreSQL e MySQL.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="82"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 32L20 8l12 24" stroke="#F7C948" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 24h16" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Python / R</h3>
+          <p class="skill-card__desc">Scripts de análise, automação de relatórios, modelos preditivos com integração ao Power BI.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="72"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 30 Q20 10 30 30" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="3" fill="#F7C948"/>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Azure & Cloud</h3>
+          <p class="skill-card__desc">Azure Data Factory, Synapse Analytics, Fabric, atualização incremental e segurança RLS.</p>
+          <div class="skill-bar"><div class="skill-bar__fill" data-width="78"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="sobre-layout">
+        <div class="sobre__visual">
+          <div class="sobre__avatar">
+            <div class="avatar-placeholder">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="30" r="16" fill="#F7C948" opacity=".9"/>
+                <path d="M12 72c0-15.464 12.536-28 28-28s28 12.536 28 28" fill="#F7C948" opacity=".6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sobre__deco" aria-hidden="true">
+            <div class="deco-bar" style="--h:60%;--delay:0s"></div>
+            <div class="deco-bar" style="--h:90%;--delay:.15s"></div>
+            <div class="deco-bar" style="--h:45%;--delay:.3s"></div>
+            <div class="deco-bar" style="--h:75%;--delay:.45s"></div>
+            <div class="deco-bar" style="--h:55%;--delay:.6s"></div>
+          </div>
+        </div>
+        <div class="sobre__text">
+          <p class="eyebrow">Sobre mim</p>
+          <h2 class="section__title">Analista de dados apaixonado por clareza</h2>
+          <p>Acredito que um bom dashboard faz uma só coisa: tornar a decisão óbvia. Por isso combino modelagem de dados rigorosa com design visual deliberado — cada cor, cada gráfico e cada filtro tem um propósito.</p>
+          <p>Trabalho com equipes de negócio e TI para construir soluções que as pessoas realmente usam, não só abrem em reunião.</p>
+          <div class="sobre__badges">
+            <span class="badge">Microsoft Certified: PL-300</span>
+            <span class="badge">Data Analyst Associate</span>
+            <span class="badge">Azure Fundamentals</span>
+          </div>
+          <a href="assets/curriculo.pdf" class="btn btn--primary" download>
+            Baixar currículo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section section--dark" id="contato">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact__info">
+          <p class="eyebrow">Vamos conversar</p>
+          <h2 class="section__title">Tem um projeto<br/>em mente?</h2>
+          <p>Seja um dashboard do zero, uma migração de Excel para Power BI ou um treinamento para sua equipe — me conta o desafio.</p>
+          <div class="contact__links">
+            <a href="mailto:seu@email.com" class="contact-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              seu@email.com
+            </a>
+            <a href="https://linkedin.com/in/seu-perfil" class="contact-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/seu-usuario" class="contact-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto ou dúvida..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            Enviar mensagem
+          </button>
+          <p class="form-note">Respondo em até 24h nos dias úteis.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2025 DataVizPro · Feito com dados e café ☕</p>
+      <div class="footer__socials">
+        <a href="https://linkedin.com/in/seu-perfil" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/seu-usuario" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
